@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>ALI Chat</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="login" class="login" hidden>
+    <form id="login-form">
+      <h1>ALI Chat</h1>
+      <p>Tanya jawab yang menunjukkan sumbernya.</p>
+      <label for="password">Kata sandi akses</label>
+      <input id="password" type="password" autocomplete="current-password" required>
+      <p id="login-error" class="form-error" role="alert"></p>
+      <button class="primary" type="submit">Masuk</button>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Percakapan dan dokumen">
+      <div class="brand">ALI Chat</div>
+      <button id="new-chat" class="new-chat" type="button">Percakapan baru</button>
+      <nav class="history" aria-label="Riwayat percakapan">
+        <h2>Riwayat</h2>
+        <ul id="history"></ul>
+      </nav>
+      <section class="documents" aria-label="Dokumen sumber">
+        <h2>Dokumen sumber</h2>
+        <ul id="documents"></ul>
+        <p id="sync" class="sync"></p>
+      </section>
+      <button id="logout" class="quiet" type="button">Keluar dan hapus riwayat</button>
+    </aside>
+    <button id="scrim" class="scrim" type="button" aria-label="Tutup menu"></button>
+
+    <main class="chat">
+      <header class="topbar">
+        <button id="menu" class="quiet" type="button" aria-controls="sidebar" aria-expanded="false">Menu</button>
+        <span id="chat-title"></span>
+      </header>
+      <div id="scroll" class="scroll">
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </div>
+      <form id="composer" class="composer">
+        <div class="composer-box">
+          <label class="sr-only" for="question">Pertanyaan</label>
+          <textarea id="question" rows="1" placeholder="Tulis pertanyaan"></textarea>
+          <button id="send" class="primary" type="submit">Kirim</button>
+        </div>
+        <p class="hint">Klik nomor halaman untuk memeriksa bunyi aslinya. Kalimat tanpa nomor halaman belum terbukti dari dokumen.</p>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

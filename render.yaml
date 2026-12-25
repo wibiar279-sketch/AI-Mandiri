@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: ali-chat
+    runtime: node
+    region: singapore
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      # sync: false berarti nilainya diisi di dasbor Render, tidak pernah di repo ini.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CLAUDE_MODEL
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: APP_PASSWORD
+        sync: false

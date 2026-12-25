@@ -1,0 +1,20 @@
+{
+  "name": "ai-mandiri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Chat berbasis Claude yang menjawab dari dokumen dengan kutipan halaman",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --env-file=.env --watch src/server.js",
+    "build:demo": "node demo/build.js",
+    "test": "node --test \"test/*.test.js\""
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "dompurify": "^3.5.2",
+    "express": "^5.3.0",
+    "marked": "^18.4.4"
+  }
+}
